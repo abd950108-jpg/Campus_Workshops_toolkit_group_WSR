@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="160" viewBox="0 0 600 160" role="img" aria-label="Workshop Booking Banner">
+  <rect width="600" height="160" fill="#1F4E78"/>
+  <circle cx="80" cy="80" r="42" fill="#FFFFFF" opacity="0.15"/>
+  <text x="150" y="75" font-family="Arial, sans-serif" font-size="28" fill="#FFFFFF" font-weight="bold">CS181L Workshops</text>
+  <text x="150" y="108" font-family="Arial, sans-serif" font-size="16" fill="#DCE6F1">Air University Kharian Campus</text>
+</svg>
