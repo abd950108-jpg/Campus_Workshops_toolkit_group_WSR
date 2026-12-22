@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CS181L Workshop Booking</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand" href="#main-header">CS181L Workshops</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#workshops-section">Workshops</a></li>
+          <li class="nav-item"><a class="nav-link" href="#booking-section">Booking Form</a></li>
+          <li class="nav-item"><a class="nav-link" href="#info-accordion">FAQ</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container my-4">
+    <header id="main-header">
+      <h1>Air University Kharian Campus — Workshops</h1>
+      <p>CS181L | Application of Information and Communication Technologies</p>
+      <img src="images/workshop-banner.svg" alt="CS181L Workshops banner graphic" class="img-fluid rounded mb-2">
+    </header>
+
+    <section class="mb-4">
+      <h2>Workshop Rules</h2>
+      <ul>
+        <li>All records are fictional and stored locally in JavaScript.</li>
+        <li>Quantity must be an integer from 1 to Available seats.</li>
+        <li>Booking confirmation calculates Fee × quantity without changing seats or saving the booking.</li>
+      </ul>
+    </section>
+
+    <section id="workshops-section" class="mb-4">
+      <h2>Available Workshops</h2>
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <label for="searchInput" class="form-label">Search by Title</label>
+          <input type="text" id="searchInput" class="form-control" placeholder="e.g. CSS">
+        </div>
+        <div class="col-md-6">
+          <label for="categoryFilter" class="form-label">Filter by Category</label>
+          <select id="categoryFilter" class="form-select">
+            <option value="All">All</option>
+            <option value="Web">Web</option>
+            <option value="Data">Data</option>
+            <option value="AI">AI</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table table-bordered table-striped align-middle">
+          <thead class="table-dark">
+            <tr>
+              <th>ID</th>
+              <th>Title</th>
+              <th>Category</th>
+              <th>Fee (PKR)</th>
+              <th>Capacity</th>
+              <th>Booked</th>
+              <th>Available</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="workshopTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="booking-section" class="workshop-card">
+      <h2>Booking Calculator</h2>
+      <form id="bookingForm" novalidate>
+        <div class="row g-3">
+          <div class="col-md-4">
+            <label for="studentName" class="form-label">Fictional Name</label>
+            <input type="text" id="studentName" class="form-control" required>
+          </div>
+          <div class="col-md-4">
+            <label for="workshopSelect" class="form-label">Workshop</label>
+            <select id="workshopSelect" class="form-select" required></select>
+          </div>
+          <div class="col-md-4">
+            <label for="quantityInput" class="form-label">Quantity</label>
+            <input type="text" id="quantityInput" class="form-control" inputmode="numeric" required>
+          </div>
+        </div>
+        <div class="mt-3">
+          <button type="submit" class="btn btn-primary">Calculate Total</button>
+        </div>
+      </form>
+      <div id="bookingMessage" class="mt-3" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="row g-3 my-4">
+      <div class="col-md-6">
+        <h2>Simple SVG Graphic</h2>
+        <svg width="240" height="80" viewBox="0 0 240 80" role="img" aria-label="Workshop status indicator">
+          <rect x="2" y="2" width="236" height="76" rx="8" fill="#e9ecef" stroke="#1f4e78" stroke-width="2"/>
+          <rect x="20" y="24" width="60" height="32" fill="#198754"/>
+          <text x="95" y="45" font-family="Arial, sans-serif" font-size="14" fill="#212529">Seats Tracked</text>
+        </svg>
+      </div>
+      <div class="col-md-6">
+        <h2>Captioned Media Clip</h2>
+        <video controls class="w-100" aria-label="Workshop briefing clip">
+          <source src="media/briefing.mp4" type="video/mp4">
+          <track src="media/sample-transcript.vtt" kind="captions" srclang="en" label="English" default>
+          Your browser does not support the video tag. Transcript available in media/sample-transcript.vtt.
+        </video>
+        <p class="small text-muted mt-1">Transcript: Welcome to the CS181L Workshop Booking page briefing. Use the search box and category menu to filter the six fictional workshops, then calculate a booking total.</p>
+      </div>
+    </section>
+
+    <section id="info-accordion" class="mb-4">
+      <h2>Accordion Info</h2>
+      <div class="accordion" id="faqAccordion">
+        <div class="accordion-item">
+          <h3 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqOne">
+              Does this form save bookings or reduce seats?
+            </button>
+          </h3>
+          <div id="faqOne" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+              No. It only validates the input, calculates Fee × quantity, and displays a confirmation message.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
